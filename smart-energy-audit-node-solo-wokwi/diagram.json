@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "FOSSEE-2026 Solo Build",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -10, "left": -25, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potV", "top": -120, "left": 220, "attrs": { "value": "2200" } },
+    { "type": "wokwi-potentiometer", "id": "potI", "top": -30, "left": 220, "attrs": { "value": "1200" } },
+    { "type": "wokwi-potentiometer", "id": "potPF", "top": 60, "left": 220, "attrs": { "value": "3500" } },
+    { "type": "wokwi-led", "id": "ledAlert", "top": 170, "left": 282, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "rLed", "top": 170, "left": 210, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "potV:GND", "esp:GND.1", "black", [ "v-10", "h-20" ] ],
+    [ "potV:VCC", "esp:3V3", "red", [ "v10", "h-20" ] ],
+    [ "potV:SIG", "esp:GPIO34", "green", [ "v0", "h-30" ] ],
+
+    [ "potI:GND", "esp:GND.1", "black", [ "v-10", "h-30" ] ],
+    [ "potI:VCC", "esp:3V3", "red", [ "v10", "h-30" ] ],
+    [ "potI:SIG", "esp:GPIO35", "green", [ "v0", "h-30" ] ],
+
+    [ "potPF:GND", "esp:GND.1", "black", [ "v-10", "h-30" ] ],
+    [ "potPF:VCC", "esp:3V3", "red", [ "v10", "h-30" ] ],
+    [ "potPF:SIG", "esp:GPIO32", "green", [ "v0", "h-30" ] ],
+
+    [ "rLed:1", "esp:GND.1", "black", [ "v0", "h-20" ] ],
+    [ "rLed:2", "ledAlert:C", "yellow", [ "v0", "h36" ] ],
+    [ "ledAlert:A", "esp:GPIO2", "yellow", [ "v0", "h-40" ] ]
+  ],
+  "dependencies": {}
+}

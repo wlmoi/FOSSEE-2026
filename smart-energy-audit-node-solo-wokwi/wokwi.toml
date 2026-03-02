@@ -1,0 +1,10 @@
+[wokwi]
+version = 1
+
+# Wokwi VS Code / CI expects compiled binaries.
+# These are copied by post-build script into ./build
+firmware = "build/firmware.bin"
+elf = "build/firmware.elf"
+
+# Optional serial monitor hint
+serialMonitorBaudRate = 115200
